@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Beginner's DPO Reviewer — RA 10173</title>
+<meta name="description" content="A plain-language guide to the Philippine Data Privacy Act for someone preparing for a Data Protection Officer interview with no prior privacy experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/docket.css">
+<link rel="stylesheet" href="assets/css/reviewer.css">
+</head>
+<body>
+
+<div class="readbar"><div class="readbar-fill" id="readbarFill"></div></div>
+
+<!-- ====================================================================
+     Header
+     ==================================================================== -->
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="brand">
+      <a class="brand-btn" href="index.html" title="Back to the practice app">
+        <span class="brand-mark">DPO</span>
+        <span class="brand-name">Practice Docket</span>
+      </a>
+      <span class="brand-sub">RA 10173 &middot; Philippines</span>
+    </div>
+    <div class="tally"><a class="linkbtn" href="index.html">Practice &rarr;</a></div>
+  </div>
+</header>
+
+<!-- ====================================================================
+     Reader
+     ==================================================================== -->
+<div class="reader">
+
+  <!-- Contents -->
+  <div>
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">
+      <span>Contents</span>
+      <span class="toc-toggle-now" id="tocNow">Start here</span>
+    </button>
+    <nav class="toc" id="toc" hidden aria-label="Contents">
+      <p class="toc-hd">On this page</p>
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+  </div>
+
+  <!-- Prose -->
+  <article class="prose">
+
+    <div class="prose-hero">
+      <p class="prose-eyebrow">Interview preparation &middot; Updated August 2026</p>
+      <h1 class="prose-title">The Beginner's DPO Reviewer</h1>
+      <p class="prose-lede">
+        The Data Privacy Act of 2012, written for someone starting from zero.
+        Every term is defined before it is used.
+      </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="start">
+      <span class="sec-num">Start here</span>
+      <h2>How to use this guide</h2>
+
+      <p>If you have never worked in privacy before, this guide is written for you. It assumes you know nothing about the law and builds up from there.</p>
+
+      <p><strong>Read it in order the first time.</strong> Each section uses words the previous one defined. Skipping ahead is how people end up memorising phrases they cannot explain.</p>
+
+      <h3>How much time do you have?</h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Time</th><th>Read this</th></tr></thead>
+          <tbody>
+            <tr><td class="num">2 hours</td><td>Parts 1, 2, 3, and 9</td></tr>
+            <tr><td class="num">1 day</td><td>Parts 1&ndash;5, then 9 and 10</td></tr>
+            <tr><td class="num">1 week</td><td>All of it, then drill in the practice app until the Scenarios set retires</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">&larr; swipe tables sideways</p>
+
+      <div class="note">
+        <span class="note-lbl">On the section numbers</span>
+        <p>You do <strong>not</strong> need to memorise every citation. Knowing <em>what the rule is</em> matters far more than knowing it lives in Section 12. But a few &mdash; Sections 11, 12, 13, 16, 20, and 21 &mdash; come up so often that they stop feeling like memorisation and start feeling like vocabulary. Those are marked as you go.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part1">
+      <span class="sec-num">Part 1</span>
+      <h2>The big picture</h2>
+
+      <p>Before any law, understand the problem it solves.</p>
+
+      <p>Organisations collect information about people. Your name, your birthday, your medical records, your salary, your location, what you clicked on last night. That information has value, and it can be used to help you or to hurt you.</p>
+
+      <p>The Data Privacy Act exists to say: <strong>you can collect and use people's information, but only under conditions, and the person the information is about keeps certain rights over it.</strong></p>
+
+      <p>That is the whole law in one sentence. Everything else is detail.</p>
+
+      <h3>The three things you need to know</h3>
+
+      <p><strong>1. The law is Republic Act No. 10173</strong>, the Data Privacy Act of 2012. People shorten it to "the DPA" or "RA 10173." It has been in force since 2012.</p>
+
+      <p><strong>2. The regulator is the National Privacy Commission</strong>, the NPC. They are the government body that enforces the law. They write rules, investigate complaints, impose fines, and can order a company to stop processing data entirely. They became operational in 2016.</p>
+
+      <p><strong>3. The DPA has an IRR</strong> &mdash; Implementing Rules and Regulations. The law says <em>what</em>; the IRR says <em>how</em>. When someone cites "Rule XI," they mean a rule in the IRR, not a section of the Act. The IRR came out in 2016 and was amended in 2023.</p>
+
+      <h3>Where the NPC's rules come from</h3>
+
+      <p>The NPC publishes two kinds of document you will hear referenced constantly:</p>
+
+      <ul>
+        <li><strong>Circulars</strong> &mdash; binding rules. "NPC Circular 2022-01" sets out how fines are calculated.</li>
+        <li><strong>Advisories</strong> &mdash; guidance on how the NPC interprets the law. Not binding in the same way, but ignore them at your peril; they tell you exactly how the regulator thinks.</li>
+      </ul>
+
+      <p>Both are numbered by year. <code>2025-02</code> means the second issuance of 2025.</p>
+
+      <div class="note">
+        <span class="note-lbl">In plain terms</span>
+        <p>The Act is the constitution of Philippine privacy. The IRR is the manual. Circulars and advisories are the regulator explaining itself. All of them matter.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part2">
+      <span class="sec-num">Part 2</span>
+      <h2>The vocabulary</h2>
+
+      <p>Privacy has a lot of jargon and it is genuinely the biggest barrier for beginners. Learn these eleven terms and most documents become readable.</p>
+
+      <div class="term">
+        <p class="term-name">Personal Information <span class="term-abbr">PI</span></p>
+        <p>Information that identifies a person, or from which you could reasonably work out who they are &mdash; either on its own, or by combining it with other information you have.</p>
+        <p>Examples: name, email, phone number, address, employee ID, photo, IP address.</p>
+        <div class="note">
+          <span class="note-lbl">The test</span>
+          <p>Could someone figure out who this is? If yes, it is personal information.</p>
+        </div>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Sensitive Personal Information <span class="term-abbr">SPI</span></p>
+        <p>A protected subset of personal information. Getting this wrong hurts people more, so the law guards it harder.</p>
+        <p>It covers: race, ethnic origin, marital status, age, colour, religious or philosophical or political affiliation; <strong>health</strong>, education, genetic or sexual life; any legal proceeding for an offence; and <strong>government-issued numbers</strong> &mdash; SSS, GSIS, TIN, PhilHealth, driver's licence, passport.</p>
+        <div class="note key">
+          <span class="note-lbl">Why it matters</span>
+          <p>Processing SPI is <em>prohibited by default</em>. You need one of a short list of specific justifications. Penalties for mishandling it run roughly double.</p>
+        </div>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Privileged Information</p>
+        <p>Communications that are legally confidential &mdash; lawyer and client, doctor and patient, priest and penitent. Defined by the Rules of Court, not by the DPA itself. It comes up rarely; know the name.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Processing</p>
+        <p>Any single thing you do with personal data. Collecting it, storing it, reading it, updating it, sharing it, deleting it. All of it is processing.</p>
+        <div class="note trap">
+          <span class="note-lbl">Common beginner mistake</span>
+          <p>Thinking "processing" means something technical or computational. Writing a name on paper and putting it in a drawer is processing.</p>
+        </div>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Data Subject</p>
+        <p>The living person the information is about. You are a data subject of your bank, your school, your employer.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Personal Information Controller <span class="term-abbr">PIC</span></p>
+        <p>The organisation that <strong>decides</strong> why and how personal data gets used. It is in charge, and it carries the main legal responsibility.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Personal Information Processor <span class="term-abbr">PIP</span></p>
+        <p>An organisation that handles personal data <strong>on behalf of</strong> a PIC, following its instructions.</p>
+        <div class="note key">
+          <span class="note-lbl">The example that makes it click</span>
+          <p>A hospital collects your medical records and decides how they are used &mdash; the hospital is the <strong>PIC</strong>. It hires a cloud company to store them &mdash; the cloud company is the <strong>PIP</strong>. The cloud company cannot decide to do anything else with your records.</p>
+          <p>And critically: <strong>the hospital stays responsible for what happens to your data</strong>, even inside the cloud company's systems.</p>
+        </div>
+        <p>The same organisation can be a PIC for some data and a PIP for other data. A BPO is a PIP for its client's customer data and a PIC for its own employees' data.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Data Protection Officer <span class="term-abbr">DPO</span></p>
+        <p>The person inside an organisation accountable for privacy compliance. That is the job you are interviewing for. Part 3 covers it fully.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Personal Data Breach</p>
+        <p>A security incident where personal data is destroyed, lost, altered, disclosed, or accessed without authorisation. Not every incident is a breach; not every breach must be reported. Part 5 covers the difference.</p>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Privacy Impact Assessment <span class="term-abbr">PIA</span></p>
+        <p>A structured review you run <em>before</em> building or launching something that will handle personal data. It asks: what data, why, who sees it, what could go wrong, how do we reduce that risk?</p>
+        <div class="note">
+          <span class="note-lbl">Think of it as</span>
+          <p>A risk assessment specifically for privacy. Same idea as checking a building's fire safety before opening it.</p>
+        </div>
+      </div>
+
+      <div class="term">
+        <p class="term-name">Lawful Basis</p>
+        <p>The legal justification for processing personal data. You must have one <em>before</em> you start. There are six for ordinary personal information. Part 4 covers them.</p>
+        <div class="note key">
+          <span class="note-lbl">The single most important beginner insight</span>
+          <p>Consent is only one of the six. Many people assume you always need consent. You do not, and often you should not rely on it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part3">
+      <span class="sec-num">Part 3</span>
+      <h2>What a DPO actually does</h2>
+
+      <h3>The job in one line</h3>
+      <p><strong>A DPO makes sure the organisation follows privacy law, and is the person the regulator and the public can talk to.</strong></p>
+
+      <h3>The five duties, in plain terms</h3>
+
+      <p><strong>1. Know what data the organisation holds.</strong> You cannot protect what you cannot see. This means building and maintaining a record of every system that touches personal data &mdash; what it holds, why, who can see it, how long it stays.</p>
+
+      <p><strong>2. Check that new things are safe before they launch.</strong> This is where PIAs live. A new app, a new vendor, a new marketing campaign &mdash; you review it before it goes live.</p>
+
+      <p><strong>3. Handle people's requests.</strong> Someone asks what data you hold on them, or asks you to correct or delete it. You make sure that happens, properly and on time.</p>
+
+      <p><strong>4. Handle breaches.</strong> When something goes wrong, you run the response and decide whether the NPC and affected people must be told &mdash; within 72 hours. Part 5 covers this.</p>
+
+      <p><strong>5. Train everyone else.</strong> Most privacy failures are ordinary people making ordinary mistakes. Training is not a box-tick; it is the highest-leverage thing you do.</p>
+
+      <h3>The part interviewers care about most: independence</h3>
+
+      <p>The law requires the DPO to be <strong>independent</strong>. Beginners often nod at this word without understanding it. Here is what it actually means:</p>
+
+      <ul>
+        <li>Nobody can tell you <strong>what conclusion to reach</strong> on a privacy question.</li>
+        <li>You <strong>cannot be fired or punished</strong> for doing the role properly.</li>
+        <li>You <strong>report to the highest level</strong> of management, not to a department head.</li>
+        <li>You get <strong>budget, access, and time</strong> to do the work.</li>
+      </ul>
+
+      <p><strong>But independence is not veto power.</strong> You advise. You flag risk. You put it in writing. Management decides, and management owns the consequences.</p>
+
+      <div class="note win">
+        <span class="note-lbl">If asked "what if management overrules you?"</span>
+        <p>The answer is not "I resign" and it is not "I overrule them." It is: <em>put the advice in writing, record the risk and who accepted it, escalate to the top, and keep the record.</em> That document protects you and the organisation both.</p>
+      </div>
+
+      <h3>Who cannot be the DPO</h3>
+
+      <p>Anyone who decides how personal data gets used, because they would be checking their own work. That rules out the <strong>CEO, Head of IT, Head of HR, and Head of Marketing</strong>. This is called a <strong>conflict of interest</strong> and it is a favourite interview question.</p>
+
+      <h3>DPO vs COP</h3>
+
+      <p>A <strong>Compliance Officer for Privacy</strong> handles a branch or a regional office and <strong>reports to the DPO</strong>. It is a delegation, not a replacement. Every organisation still needs one DPO. Many fresh graduates enter privacy as a COP or a privacy associate &mdash; it is a normal path.</p>
+
+      <h3>The five pillars &mdash; memorise these</h3>
+
+      <p>The NPC frames compliance as five pillars. This gets asked almost verbatim.</p>
+
+      <ol>
+        <li><strong>Appoint a DPO</strong></li>
+        <li><strong>Conduct a Privacy Impact Assessment</strong></li>
+        <li><strong>Create a Privacy Management Program and privacy manual</strong></li>
+        <li><strong>Implement privacy and data protection measures</strong> &mdash; organisational, physical, technical</li>
+        <li><strong>Exercise breach reporting procedures</strong></li>
+      </ol>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part4">
+      <span class="sec-num">Part 4</span>
+      <h2>The law in plain English</h2>
+
+      <h3>Who the law applies to</h3>
+
+      <p>Anyone processing personal data in the Philippines, government or private.</p>
+
+      <p>It also reaches <strong>outside</strong> the country, if the organisation uses equipment located here, has an office or branch here, or processes Filipinos' data in connection with that presence. This is called <strong>extraterritorial reach</strong>.</p>
+
+      <div class="note trap">
+        <span class="note-lbl">Worth knowing</span>
+        <p>The exclusions in Section 4 are <em>information-specific, not company-wide</em>. A news organisation gets an exclusion for journalistic material. It does <strong>not</strong> get an exclusion for its employees' payroll records.</p>
+      </div>
+
+      <h3>The three principles <span style="font-weight:400;color:var(--ink-faint)">(Sec. 11)</span></h3>
+
+      <p>Every processing activity must satisfy all three.</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Principle</th><th>What it asks</th></tr></thead>
+          <tbody>
+            <tr><td>Transparency</td><td>Does the person know what you are doing with their data, and why?</td></tr>
+            <tr><td>Legitimate purpose</td><td>Is your reason legal and not against public policy?</td></tr>
+            <tr><td>Proportionality</td><td>Are you collecting only what you actually need?</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note key">
+        <span class="note-lbl">Proportionality is the one that does the work</span>
+        <p>Most real arguments come down to "do you genuinely need all of this?" If the purpose could be achieved with less data, you are collecting too much.</p>
+      </div>
+
+      <h3>The six lawful bases <span style="font-weight:400;color:var(--ink-faint)">(Sec. 12)</span></h3>
+
+      <p>You need <strong>at least one</strong> before processing ordinary personal information.</p>
+
+      <ol>
+        <li><strong>Consent</strong> &mdash; the person agreed.</li>
+        <li><strong>Contract</strong> &mdash; you need the data to deliver something they asked for. <em>An online store needs your address to ship your order.</em></li>
+        <li><strong>Legal obligation</strong> &mdash; a law requires you to hold it. <em>Employers must keep tax records.</em></li>
+        <li><strong>Vital interests</strong> &mdash; to protect someone's life or health.</li>
+        <li><strong>Public authority or national emergency</strong> &mdash; government mandate, public order and safety.</li>
+        <li><strong>Legitimate interests</strong> &mdash; a genuine business reason that does not override the person's rights. <em>Fraud detection is the classic example.</em></li>
+      </ol>
+
+      <div class="note key">
+        <span class="note-lbl">The insight that separates candidates</span>
+        <p>Consent is often the <strong>weakest</strong> basis, not the strongest.</p>
+        <p>Consent must be freely given. If the person cannot realistically say no &mdash; an employee, or someone who needs the service &mdash; the consent is not real. And if you would carry on processing after they withdrew consent, then consent was never your actual basis. Say this in the interview and you will sound like someone who has thought about it.</p>
+      </div>
+
+      <h3>Sensitive personal information <span style="font-weight:400;color:var(--ink-faint)">(Sec. 13)</span></h3>
+
+      <p>Start your answer with the framing: <strong>processing SPI is prohibited by default.</strong> Then give the exceptions:</p>
+
+      <ol>
+        <li><strong>Consent</strong>, given before processing. For privileged information, all parties must consent.</li>
+        <li><strong>A law provides for it</strong>, with safeguards.</li>
+        <li><strong>Life and health</strong>, where the person cannot consent themselves.</li>
+        <li><strong>Non-commercial purposes of public organisations</strong>, limited to members, no onward sharing.</li>
+        <li><strong>Medical treatment</strong> by a practitioner or institution with safeguards.</li>
+        <li><strong>Legal claims</strong> &mdash; establishing, exercising, or defending them.</li>
+      </ol>
+
+      <h3>The rights of a data subject <span style="font-weight:400;color:var(--ink-faint)">(Sec. 16)</span></h3>
+
+      <p>People hold rights over their own data. In plain terms:</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Right</th><th>What the person can do</th></tr></thead>
+          <tbody>
+            <tr><td>To be informed</td><td>Know you are collecting their data, and why &mdash; <em>before</em> you do it</td></tr>
+            <tr><td>To object</td><td>Say no, including to marketing and to profiling</td></tr>
+            <tr><td>To access</td><td>Ask for a copy, plus who you shared it with and why</td></tr>
+            <tr><td>To rectification</td><td>Have wrong information corrected</td></tr>
+            <tr><td>To erasure or blocking</td><td>Have data deleted or its use suspended, in defined circumstances</td></tr>
+            <tr><td>To damages</td><td>Be compensated for harm from mishandled data</td></tr>
+            <tr><td>To data portability</td><td>Get their data in a usable electronic format <em>(Sec. 18)</em></td></tr>
+            <tr><td>To complain</td><td>Take it to the NPC</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Rights pass to <strong>lawful heirs</strong> if the person dies or becomes incapacitated.</p>
+
+      <div class="note win">
+        <span class="note-lbl">Nothing here is absolute</span>
+        <p>A deletion request loses to a legal retention obligation. If the BIR requires you to keep transaction records, you keep them &mdash; but you delete everything <em>else</em> about that person, and you stop using the retained records for anything but the legal purpose. That balanced answer scores far better than "we must always delete."</p>
+      </div>
+
+      <h3>Keeping data secure <span style="font-weight:400;color:var(--ink-faint)">(Sec. 20)</span></h3>
+
+      <p>The law asks for <strong>reasonable and appropriate</strong> measures in three categories:</p>
+
+      <ul>
+        <li><strong>Organisational</strong> &mdash; policies, a DPO, training, access rules, contracts with vendors.</li>
+        <li><strong>Physical</strong> &mdash; locked rooms, controlled office access, secure disposal of paper and drives.</li>
+        <li><strong>Technical</strong> &mdash; encryption, access controls, logging, backups, patching.</li>
+      </ul>
+
+      <p>"Reasonable and appropriate" scales with the sensitivity of the data, the size of the organisation, and the cost. A hospital and a sari-sari store are not held to the same standard.</p>
+
+      <h3>Accountability <span style="font-weight:400;color:var(--ink-faint)">(Sec. 21)</span></h3>
+
+      <p>The PIC stays responsible for personal data it holds <strong>or transfers to someone else, including overseas.</strong></p>
+
+      <div class="note key">
+        <span class="note-lbl">The consequence that surprises beginners</span>
+        <p>You cannot outsource responsibility. If your payroll vendor is breached, it is still your problem, your notification duty, your data subjects.</p>
+      </div>
+
+      <div class="note trap">
+        <span class="note-lbl">If you have studied the GDPR</span>
+        <p>The DPA has <strong>no adequacy or standard-clause system</strong> for international transfers. Accountability under Section 21 is the control, managed through contracts and due diligence. Do not import GDPR mechanics into a Philippine answer.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part5">
+      <span class="sec-num">Part 5</span>
+      <h2>When things go wrong</h2>
+
+      <h3>What counts as a breach</h3>
+
+      <p>A security incident is anything that threatens data. A <strong>personal data breach</strong> is narrower: personal data was actually destroyed, lost, altered, disclosed, or accessed without authorisation.</p>
+
+      <h3>The 72-hour rule <span style="font-weight:400;color:var(--ink-faint)">(Sec. 20(f))</span></h3>
+
+      <p>You must notify <strong>the NPC and the affected people within 72 hours</strong> &mdash; but only when <strong>all three</strong> of these are true:</p>
+
+      <ol>
+        <li><strong>Sensitive personal information, or information that could enable identity fraud</strong>, is involved.</li>
+        <li>There is <strong>reasonable belief</strong> it was acquired by someone unauthorised.</li>
+        <li>The breach is <strong>likely to give rise to a real risk of serious harm</strong>.</li>
+      </ol>
+
+      <p>Two details beginners get wrong:</p>
+
+      <ul>
+        <li><strong>The clock starts on <em>knowledge or reasonable belief</em>, not on confirmation.</strong> You do not get to run a three-week investigation first. File an initial notification and supplement it later.</li>
+        <li><strong>The clock starts when you find out</strong>, not when the incident happened. Discovering a leak that began eight months ago does not forfeit the duty &mdash; and the duration will make the harm assessment worse.</li>
+      </ul>
+
+      <div class="note key">
+        <span class="note-lbl">The rule that should settle your instinct</span>
+        <p><strong>Concealing a breach is its own crime</strong> <em>(Sec. 30)</em> &mdash; roughly 18 months to 5 years imprisonment.</p>
+        <p>So when you are genuinely unsure whether to report: <strong>report.</strong> Over-reporting costs you paperwork. Under-reporting is a criminal offence.</p>
+      </div>
+
+      <h3>Ongoing reporting</h3>
+
+      <ul>
+        <li><strong>Annual Security Incident Report (ASIR)</strong> &mdash; due <strong>31 March</strong> each year, covering the previous year. It includes <em>all</em> incidents, even those that never met the notification threshold.</li>
+        <li><strong>Registration</strong> with the NPC &mdash; the certificate lasts one year and needs renewal.</li>
+      </ul>
+
+      <h3>What the NPC can actually do to you</h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Power</th><th>In practice</th></tr></thead>
+          <tbody>
+            <tr><td>Investigate and adjudicate</td><td>On a complaint, or on its own initiative</td></tr>
+            <tr><td>Compliance orders</td><td>Do this, by this date</td></tr>
+            <tr><td>Cease and desist orders</td><td>Stop immediately</td></tr>
+            <tr><td>Ban processing</td><td>Temporarily or permanently</td></tr>
+            <tr><td>Administrative fines</td><td>See below</td></tr>
+            <tr><td>Refer for prosecution</td><td>To the DOJ &mdash; the NPC does not prosecute criminal cases itself</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The fines <span style="font-weight:400;color:var(--ink-faint)">(NPC Circular 2022-01)</span></h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Tier</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Grave infractions</td><td class="num">0.5% to 3% of annual gross income</td></tr>
+            <tr><td>Major infractions</td><td class="num">0.25% to 2% of annual gross income</td></tr>
+            <tr><td>Cap</td><td class="num">&#8369;5,000,000 per single act</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Note the base is <strong>gross income, not profit</strong>. A company losing money still pays.</p>
+
+      <h3>The criminal side</h3>
+
+      <p>Roughly <strong>6 months to 7 years</strong> imprisonment and <strong>&#8369;100,000 to &#8369;5,000,000</strong> in fines, depending on the offence.</p>
+
+      <p>Three aggravators worth knowing:</p>
+
+      <ul>
+        <li><strong>Responsible officers are personally liable</strong> <em>(Sec. 34)</em> &mdash; the company being fined does not shield the individuals.</li>
+        <li><strong>Data of 100 or more people</strong> draws the maximum penalty <em>(Sec. 35)</em>.</li>
+        <li><strong>Public officers</strong> face disqualification from office <em>(Sec. 36)</em>.</li>
+      </ul>
+
+      <div class="note trap">
+        <span class="note-lbl">Both tracks run at once</span>
+        <p>Administrative and criminal proceedings run <strong>in parallel</strong>. Paying a fine does not close criminal exposure.</p>
+      </div>
+
+      <h3>A real case to cite</h3>
+
+      <p>In <strong>October 2025</strong> the NPC issued a cease and desist order against <strong>Tools for Humanity</strong>, operator of World App, over collection of biometric iris data.</p>
+
+      <p>The point it established: <strong>paying people for their data does not produce valid consent.</strong> Consent obtained through financial incentive is not freely given. The NPC looked at the <em>quality</em> of the consent, not merely whether a box had been ticked.</p>
+
+      <div class="note win">
+        <span class="note-lbl">Why bring this up</span>
+        <p>Naming one current enforcement action signals that you follow the field, not just the textbook. This one is easy to remember and makes a real doctrinal point.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part6">
+      <span class="sec-num">Part 6</span>
+      <h2>Privacy in software development</h2>
+
+      <p>If the employer builds software, this section is where you can outshine candidates with more years than you. Most of them stopped reading at the 2012 Act.</p>
+
+      <h3>The key document: NPC Advisory 2025-02</h3>
+
+      <p>In 2025 the NPC published <strong>Guidelines on Privacy Engineering in Systems Life Cycle Processes</strong>. It maps privacy duties onto the five phases of building software, and applies to systems at <strong>any</strong> stage &mdash; new builds, live systems, and updates alike.</p>
+
+      <p>Two concepts anchor it:</p>
+
+      <ul>
+        <li><strong>Privacy by design</strong> &mdash; privacy is built into the architecture from the start, not added before launch.</li>
+        <li><strong>Privacy by default</strong> &mdash; the out-of-the-box setting is the most private one. The user opts <em>in</em> to more sharing, never has to opt <em>out</em>.</li>
+      </ul>
+
+      <div class="note">
+        <span class="note-lbl">Concretely</span>
+        <p>Location off until switched on. Profile private until made public. Analytics off until consented.</p>
+      </div>
+
+      <h3>The five phases</h3>
+
+      <p><strong>1. Planning and requirements.</strong> Decide the lawful basis <em>before</em> anything is built. Run the PIA here. Write privacy requirements into the acceptance criteria. Push back on collecting fields nobody can justify &mdash; this is the cheapest moment to say no.</p>
+
+      <p><strong>2. Design and development.</strong> Encryption in transit and at rest. Role-based access so people see only what their job needs. Pseudonymisation and other privacy-enhancing technologies. Secure coding. Private defaults. <strong>No dark patterns.</strong></p>
+
+      <p><strong>3. Testing.</strong> <strong>Do not use real production data to test.</strong> Test systems rarely have production-grade access control or logging, so copying real customer data into them multiplies your exposure. Use synthetic or properly anonymised data. And test the privacy features themselves &mdash; does the consent withdrawal actually work? Does the deletion job actually delete?</p>
+
+      <p><strong>4. Deployment.</strong> Check the configuration before go-live. Assess every third-party SDK and vendor. Update your records and NPC registration. Notify the NPC if the system does automated decision-making or profiling.</p>
+
+      <p><strong>5. Operation and maintenance.</strong> Audit logging. Patching. Automated deletion when retention periods expire. Periodic reassessment. Monitoring good enough to detect a breach inside the 72-hour window.</p>
+
+      <h3>Dark patterns</h3>
+
+      <p>A <strong>dark pattern</strong> is an interface designed to push someone toward a choice they would not freely make.</p>
+
+      <p>Examples you can name:</p>
+
+      <ul>
+        <li>"Accept all" as a bright button, "Reject" as grey text</li>
+        <li>Pre-ticked marketing checkboxes</li>
+        <li>One click to sign up, five clicks to delete your account</li>
+        <li>Guilt-tripping copy: <em>"No thanks, I like paying more"</em></li>
+      </ul>
+
+      <div class="note key">
+        <span class="note-lbl">The test to apply in a design review</span>
+        <p>Is saying no as easy, as visible, and as few clicks as saying yes? If not, it is a dark pattern. The NPC treats these as an enforcement matter, not a design opinion.</p>
+      </div>
+
+      <h3>AI features</h3>
+
+      <p>The NPC confirmed in <strong>Advisory 2024-04</strong> that the DPA applies fully to AI systems &mdash; there is no AI exemption. You still need a lawful basis for training data and for inference, and they may be different. Transparency still applies. And <em>"the model performs better with more data"</em> is not a lawful basis &mdash; proportionality still bites.</p>
+
+      <h3>Scraping public data</h3>
+
+      <p><strong>Advisory 2026-01</strong> deals with scraping publicly available personal data. The headline: <strong>public does not mean free to process.</strong> Data being visible on the internet is not one of the six lawful bases. Purpose limitation carries over &mdash; information posted for one context cannot simply be repurposed.</p>
+
+      <h3>Anonymised vs pseudonymised</h3>
+
+      <p>Beginners mix these up constantly, and interviewers know it.</p>
+
+      <ul>
+        <li><strong>Anonymised</strong> &mdash; identity cannot be recovered by anyone, ever. Falls outside the DPA.</li>
+        <li><strong>Pseudonymised</strong> &mdash; identifiers replaced with codes, but a key exists somewhere that could reverse it. <strong>Still personal data. Still fully covered.</strong></li>
+      </ul>
+
+      <div class="note key">
+        <span class="note-lbl">The line to remember</span>
+        <p>If anyone in your organisation can reverse it, it is pseudonymisation, not anonymisation.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part7">
+      <span class="sec-num">Part 7</span>
+      <h2>Answering as a fresh graduate</h2>
+
+      <p>This section is the one nobody writes for you. Read it twice.</p>
+
+      <h3>The honest situation</h3>
+
+      <p>You will likely be asked, in some form: <em>"You don't have experience. Why should we hire you?"</em></p>
+
+      <p>It is a fair question and it is not hostile. They already know your background &mdash; they read your CV and invited you anyway. <strong>They are testing how you handle it, not whether it is true.</strong></p>
+
+      <h3>What does not work</h3>
+
+      <ul>
+        <li><strong>Pretending.</strong> Claiming experience you do not have collapses on the second follow-up question, and it ends the interview.</li>
+        <li><strong>Apologising.</strong> "I know I'm just a fresh grad, sorry…" tells them to doubt you.</li>
+        <li><strong>Deflecting</strong> into unrelated achievements.</li>
+      </ul>
+
+      <h3>What works</h3>
+
+      <p><strong>Acknowledge it plainly, then pivot to what you did instead.</strong></p>
+
+      <div class="note win">
+        <span class="note-lbl">Try something like this</span>
+        <p>"You're right that I haven't run a privacy programme yet. What I have done is go deep on the current framework &mdash; I've read the Act, the IRR, and the NPC circulars, including Advisory 2025-02 on privacy engineering, which I think is the most relevant one for a company that builds software. I'd rather be honest that my first ninety days would involve a lot of learning, and tell you specifically what I'd be learning."</p>
+      </div>
+
+      <p>That answer does three things: it is honest, it proves initiative with a specific citation, and it shows self-awareness. All three are things they are actually screening for.</p>
+
+      <h3>Your real advantages &mdash; name them</h3>
+
+      <p><strong>You are current.</strong> Someone who trained in 2018 may not have read the 2025 privacy engineering advisory or the 2026 scraping guidance. You have. That is a genuine edge, not a consolation prize.</p>
+
+      <p><strong>You have no bad habits.</strong> You have not spent years at an organisation that treated privacy as paperwork.</p>
+
+      <p><strong>You are cheaper and you will stay.</strong> Nobody says this out loud, but it is real. Signalling that you want to grow into the role matters.</p>
+
+      <p><strong>You know how software gets built.</strong> If you have any coding, IT, or systems background, that is unusually valuable here &mdash; most privacy people do not, and they struggle to talk to engineers.</p>
+
+      <h3>Have these three things ready</h3>
+
+      <p><strong>1. A 90-day plan.</strong> Even a rough one. It shows you can think in structure rather than tasks.</p>
+
+      <div class="note">
+        <span class="note-lbl">A workable shape</span>
+        <p><em>Days 1&ndash;30:</em> map what data the organisation holds and check the NPC registration status. <em>Days 31&ndash;60:</em> gap assessment against the five pillars, and build a breach runbook with a named owner for the 72-hour clock. <em>Days 61&ndash;90:</em> start the PIA process, run training, report metrics to management.</p>
+      </div>
+
+      <p><strong>2. Two things you would ask a senior person in week one.</strong> Naming what you do not know, specifically, is more convincing than claiming you know everything. Good candidates: <em>"I'd want to sit with whoever handles vendor contracts, because PIP agreements are where accountability actually gets lost."</em></p>
+
+      <p><strong>3. Questions for them.</strong> Part 10 has a list. Asking nothing reads as low interest.</p>
+
+      <h3>On saying "I don't know"</h3>
+
+      <p>You will hit a question you cannot answer. Everyone does. The strong version:</p>
+
+      <div class="note win">
+        <span class="note-lbl">The strong version</span>
+        <p>"I don't know that one. My instinct is that it falls under Section 13, since it involves health data &mdash; but I wouldn't want to guess. I'd check the IRR and the relevant circular before advising anyone on it."</p>
+      </div>
+
+      <p><strong>That is a good answer, not a failure.</strong> A DPO who guesses is genuinely dangerous, and interviewers know it. Showing that you know where to look beats bluffing every time.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part8">
+      <span class="sec-num">Part 8</span>
+      <h2>Practice questions</h2>
+
+      <p>Work through these out loud. Full sets are in <a href="index.html">the practice app</a>.</p>
+
+      <div class="qa">
+        <p class="qa-q">What is the Data Privacy Act, in your own words?</p>
+        <p class="qa-a">A law that lets organisations use people's personal information, but only under conditions &mdash; and it gives people rights over their own data. It is enforced by the National Privacy Commission.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">What is the difference between a PIC and a PIP?</p>
+        <p class="qa-a">The PIC decides why and how data is used and carries the main responsibility. The PIP handles data on the PIC's behalf, following instructions. A hospital is a PIC; the cloud provider storing its records is a PIP. Crucially, the PIC stays responsible even for what happens at the PIP.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">Is consent always required?</p>
+        <p class="qa-a">No &mdash; it is one of six lawful bases under Section 12. Contract, legal obligation, vital interests, public authority, and legitimate interests are the others. Consent is often the weakest, because it must be freely given, and in situations like employment the person cannot realistically refuse.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">What would you do if there is a data breach?</p>
+        <p class="qa-a">Contain it first &mdash; stop the exposure and preserve the logs. Then assess it against the three-part test: sensitive or identity-fraud-enabling data, reasonable belief of unauthorised acquisition, and likely real risk of serious harm. If all three are met, notify the NPC and the affected people within 72 hours from when we knew. Document everything, then fix the root cause. And if it is a close call, I would notify &mdash; concealment is a separate crime under Section 30.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">How would you handle privacy in software development?</p>
+        <p class="qa-a">Follow the five phases from NPC Advisory 2025-02. Establish the lawful basis and run the PIA at planning. Build in encryption, access control, and private defaults during design. Use synthetic rather than production data in testing. Review configuration and vendors at deployment. Then logging, patching, and automated retention in operations.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">Can our Head of IT be the DPO?</p>
+        <p class="qa-a">No &mdash; that is a conflict of interest. IT decides how data gets processed, so they would be checking their own work. The DPO has to be independent of the people making processing decisions.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">Someone asks us to delete all their data, but we need their invoices for tax records. What do you do?</p>
+        <p class="qa-a">The right to erasure is not absolute; it yields to a legal retention obligation. So I would delete everything not legally required &mdash; marketing profile, preferences, behavioural data &mdash; and retain only the minimum the tax rules require, for only as long as required. Those retained records get blocked from any other use. Then I would explain the split to the person in plain terms and log the decision.</p>
+      </div>
+
+      <div class="qa">
+        <p class="qa-q">Where would you look if you didn't know the answer to a privacy question?</p>
+        <p class="qa-a">The Act and the IRR first, then the NPC's circulars and advisories on privacy.gov.ph. If it is sector-specific, the relevant regulator too &mdash; BSP for banking, DOH for health. And I would escalate rather than guess if someone needed an answer to act on.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part9">
+      <span class="sec-num">Part 9</span>
+      <h2>Cheat sheet</h2>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Thing</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>The law</td><td>RA 10173, Data Privacy Act of <strong>2012</strong></td></tr>
+            <tr><td>The regulator</td><td>National Privacy Commission (NPC), operational <strong>2016</strong></td></tr>
+            <tr><td>Breach notification</td><td class="num"><strong>72 hours</strong> from knowledge or reasonable belief</td></tr>
+            <tr><td>Breach test</td><td>3 conditions, all must be met</td></tr>
+            <tr><td>ASIR deadline</td><td class="num"><strong>31 March</strong></td></tr>
+            <tr><td>Lawful bases (ordinary PI)</td><td class="num"><strong>6</strong> &mdash; Sec. 12</td></tr>
+            <tr><td>SPI grounds</td><td class="num"><strong>6</strong> exceptions &mdash; Sec. 13, prohibited by default</td></tr>
+            <tr><td>Data subject rights</td><td class="num"><strong>8</strong>, plus transmissibility to heirs</td></tr>
+            <tr><td>General principles</td><td class="num"><strong>3</strong> &mdash; transparency, legitimate purpose, proportionality</td></tr>
+            <tr><td>Pillars of compliance</td><td class="num"><strong>5</strong></td></tr>
+            <tr><td>SDLC phases</td><td class="num"><strong>5</strong> &mdash; Advisory 2025-02</td></tr>
+            <tr><td>Fines, grave</td><td class="num">0.5%&ndash;3% of annual gross income</td></tr>
+            <tr><td>Fines, major</td><td class="num">0.25%&ndash;2% of annual gross income</td></tr>
+            <tr><td>Fine cap</td><td class="num"><strong>&#8369;5,000,000</strong> per single act</td></tr>
+            <tr><td>Criminal range</td><td class="num">~6 months&ndash;7 years; &#8369;100,000&ndash;&#8369;5,000,000</td></tr>
+            <tr><td>Large-scale trigger</td><td class="num">Data of <strong>100+</strong> people &rarr; maximum penalty</td></tr>
+            <tr><td>Registration validity</td><td class="num">1 year</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The six sections worth memorising</h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Sec.</th><th>What it holds</th></tr></thead>
+          <tbody>
+            <tr><td class="sec-ref">11</td><td>Three principles</td></tr>
+            <tr><td class="sec-ref">12</td><td>Six lawful bases</td></tr>
+            <tr><td class="sec-ref">13</td><td>Sensitive personal information</td></tr>
+            <tr><td class="sec-ref">16</td><td>Data subject rights</td></tr>
+            <tr><td class="sec-ref">20</td><td>Security measures; 20(f) is breach notification</td></tr>
+            <tr><td class="sec-ref">21</td><td>Accountability</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The scenario skeleton</h3>
+
+      <p>Every situational question follows the same shape. Memorise the sequence, not the answers:</p>
+
+      <div class="skeleton">
+        <b>Contain</b> &rarr; <b>Assess</b> &rarr; <b>Notify</b> &rarr; <b>Document</b> &rarr; <b>Remediate</b> &rarr; <b>Review</b>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="part10">
+      <span class="sec-num">Part 10</span>
+      <h2>Before the interview</h2>
+
+      <h3>Checklist</h3>
+
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>Read Parts 1&ndash;5 until the vocabulary feels normal</span></label></li>
+        <li><label><input type="checkbox"><span>Drill the practice app until the <strong>Scenarios</strong> set retires</span></label></li>
+        <li><label><input type="checkbox"><span>Skim <strong>NPC Advisory 2025-02</strong> in full &mdash; it is short and it is your edge</span></label></li>
+        <li><label><input type="checkbox"><span>Know the <strong>fine numbers</strong> and the <strong>72-hour rule</strong> cold</span></label></li>
+        <li><label><input type="checkbox"><span>Write your <strong>90-day plan</strong> in bullet points</span></label></li>
+        <li><label><input type="checkbox"><span>Prepare your answer to <em>"you don't have experience"</em> &mdash; say it out loud five times</span></label></li>
+        <li><label><input type="checkbox"><span>Research the company and name <strong>three kinds of personal data</strong> they probably hold</span></label></li>
+        <li><label><input type="checkbox"><span>Check <strong>privacy.gov.ph</strong> for anything issued after August 2026</span></label></li>
+        <li><label><input type="checkbox"><span>Prepare two questions you would ask a senior colleague in week one</span></label></li>
+      </ul>
+
+      <h3>Questions to ask them</h3>
+
+      <p>Asking good questions is the cheapest way to look senior. Pick three:</p>
+
+      <ol>
+        <li>Is the DPO role full-time, and who does it report to?</li>
+        <li>Are you currently registered with the NPC?</li>
+        <li>Has a Privacy Impact Assessment been done, and on which systems?</li>
+        <li>Is there a privacy manual and a breach response plan already?</li>
+        <li>Have you had a reportable breach or an NPC inquiry before?</li>
+        <li>How many vendors process personal data on your behalf?</li>
+        <li>Does engineering have a privacy checkpoint today, or would I be building that?</li>
+        <li>Who would I learn from &mdash; is there a senior privacy person or external counsel?</li>
+      </ol>
+
+      <div class="note win">
+        <span class="note-lbl">That last one especially</span>
+        <p>It is a genuinely strong question from a fresh graduate. It signals you expect to be trained rather than assuming you already know everything.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <div class="closer">
+      <h2>A last word</h2>
+      <p>You do not need to know everything. Nobody does &mdash; privacy professionals look things up constantly, because the rules change every year.</p>
+      <p>What an interviewer is actually testing is narrower than you fear: <strong>do you understand the shape of the law, do you know where to look, and will you tell the truth when you are unsure?</strong></p>
+      <p>Get those three right and the gaps in your knowledge stop being disqualifying. They become the reason they are hiring someone junior in the first place.</p>
+      <p><strong>Good luck.</strong></p>
+    </div>
+
+    <div class="pagenav">
+      <a class="go" href="index.html">Start practising &rarr;</a>
+      <a class="alt" href="#start">Back to top</a>
+    </div>
+
+    <p class="source-note">
+      Based on RA 10173 and its IRR; NPC Circulars 16-03, 20-02, 2020-03, 2021-01, 2022-01, 2022-04, 2023-05, 2024-02, 2025-01; NPC Advisories 2017-01, 2017-03, 2024-04, 2025-01, 2025-02, 2026-01, 2026-02. Always confirm against the official text at privacy.gov.ph. This is interview preparation, not legal advice.
+    </p>
+
+  </article>
+</div>
+
+<!-- ====================================================================
+     Footer
+     ==================================================================== -->
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3 class="foot-hd">This project</h3>
+        <ul class="foot-list">
+          <li><a href="index.html">Practice app</a></li>
+          <li><a href="reviewer.html">The beginner's reviewer</a></li>
+          <li><a href="docs/issuances.md">Index of NPC issuances</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3 class="foot-hd">Official sources</h3>
+        <ul class="foot-list">
+          <li><a href="https://privacy.gov.ph" target="_blank" rel="noopener">National Privacy Commission</a></li>
+          <li><a href="https://privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener">RA 10173, full text</a></li>
+          <li><a href="https://privacy.gov.ph/advisories-circulars/" target="_blank" rel="noopener">Circulars &amp; advisories</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3 class="foot-hd">Before you rely on this</h3>
+        <p class="foot-note">
+          Content reflects the Act and NPC issuances current to <strong>August 2026</strong>.
+          Registration thresholds under Circular 2022-04 are widely misquoted &mdash; check the Annex yourself.
+          Interview preparation, not legal advice.
+        </p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span class="foot-ver">v1.2.0 &middot; ten parts &middot; ~5,200 words</span>
+      <span class="foot-sign">Read it in order the first time.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/reviewer.js"></script>
+</body>
+</html>

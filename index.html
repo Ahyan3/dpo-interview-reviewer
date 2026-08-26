@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPO Practice Docket — RA 10173 interview prep</title>
+<meta name="description" content="Beginner-friendly spoken-answer drills for a Philippine Data Protection Officer interview.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/docket.css">
+</head>
+<body>
+
+<!-- ====================================================================
+     Header
+     ==================================================================== -->
+<header class="masthead" id="masthead">
+  <div class="masthead-top">
+    <div class="brand">
+      <button class="brand-btn" id="homeBtn" title="Back to the start">
+        <span class="brand-mark">DPO</span>
+        <span class="brand-name">Practice Docket</span>
+      </button>
+      <span class="brand-sub">RA 10173 &middot; Philippines</span>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+
+  <div class="progress" id="progress" hidden>
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Question sets" hidden></nav>
+</header>
+
+<!-- ====================================================================
+     Stage — welcome screen, cards, and session summary render here
+     ==================================================================== -->
+<main class="stage" id="stage" aria-live="polite"></main>
+<div class="grade" id="grade" hidden></div>
+
+<!-- ====================================================================
+     Footer
+     ==================================================================== -->
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+
+    <div class="foot-bar" id="footBar" hidden>
+      <p class="keys">
+        <kbd>space</kbd> reveal
+        <kbd>1</kbd> knew it
+        <kbd>2</kbd> shaky
+        <kbd>3</kbd> missed
+        <kbd>h</kbd> hint
+        <kbd>s</kbd> skip
+      </p>
+      <button class="linkbtn" id="reshuffle">Reshuffle set</button>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3 class="foot-hd">Study material</h3>
+        <ul class="foot-list">
+          <li><a href="reviewer.html">The beginner&rsquo;s reviewer</a></li>
+          <li><a href="docs/issuances.md">Index of NPC issuances</a></li>
+          <li><a href="docs/adding-questions.md">Add your own questions</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3 class="foot-hd">Official sources</h3>
+        <ul class="foot-list">
+          <li><a href="https://privacy.gov.ph" target="_blank" rel="noopener">National Privacy Commission</a></li>
+          <li><a href="https://privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener">RA 10173, full text</a></li>
+          <li><a href="https://privacy.gov.ph/advisories-circulars/" target="_blank" rel="noopener">Circulars &amp; advisories</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3 class="foot-hd">Before you rely on this</h3>
+        <p class="foot-note">
+          Content reflects the Act and NPC issuances current to <strong>August 2026</strong>.
+          Registration thresholds under Circular 2022-04 are widely misquoted — check the Annex yourself.
+          Interview preparation, not legal advice.
+        </p>
+      </div>
+    </div>
+
+    <div class="foot-base">
+      <span class="foot-ver">v1.2.0 &middot; 58 questions &middot; six sets</span>
+      <span class="foot-sign">Answer out loud. That is the whole method.</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Question bank loads first as a plain script so the app works from file://
+     without a local server. See docs/adding-questions.md -->
+<script src="data/questions.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
