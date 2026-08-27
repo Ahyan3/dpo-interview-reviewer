@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding Questions — DPO Practice Docket</title>
+<meta name="description" content="How to extend the DPO Practice Docket question bank: the schema, adding a set, writing good practice questions, and tuning the drill.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/docket.css">
+<link rel="stylesheet" href="assets/css/reviewer.css">
+</head>
+<body>
+
+<div class="readbar"><div class="readbar-fill" id="readbarFill"></div></div>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="brand">
+      <a class="brand-btn" href="index.html" title="Back to the practice app">
+        <span class="brand-mark">DPO</span>
+        <span class="brand-name">Practice Docket</span>
+      </a>
+      <span class="brand-sub">RA 10173 &middot; Philippines</span>
+    </div>
+    <div class="tally"><a class="linkbtn" href="index.html">Practice &rarr;</a></div>
+  </div>
+</header>
+
+<div class="reader">
+
+  <div>
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">
+      <span>Contents</span>
+      <span class="toc-toggle-now" id="tocNow">Add one question</span>
+    </button>
+    <nav class="toc" id="toc" hidden aria-label="Contents">
+      <p class="toc-hd">On this page</p>
+      <ul class="toc-list" id="tocList"></ul>
+    </nav>
+  </div>
+
+  <article class="prose">
+
+    <div class="prose-hero">
+      <p class="prose-eyebrow">Contributor guide</p>
+      <h1 class="prose-title">Adding Questions</h1>
+      <p class="prose-lede">
+        Everything lives in <code>data/questions.js</code>. Edit it in any text editor
+        and reload the browser. There is no build step.
+      </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="one">
+      <span class="sec-num">One</span>
+      <h2>Add one question</h2>
+
+      <p>Append an object to <code>window.QUESTION_BANK</code>, before the closing <code>];</code>.</p>
+
+      <div class="codeblock">
+        <div class="code-head">
+          <span class="code-file">data/questions.js</span>
+          <button class="code-copy" type="button">Copy</button>
+        </div>
+<pre class="code"><code>{set:"doctrine", ref:"SEC. 19", q:"When does the right to object not apply?",
+ hint:"No right under the DPA is absolute. Say that first.", pts:[
+  "It yields where processing rests on a legal obligation.",
+  "It yields where processing is necessary to fulfil a contract the subject entered.",
+  "Say plainly that no right under the DPA is absolute — that framing scores."
+], cite:"Secs. 16(b), 19, RA 10173"},</code></pre>
+      </div>
+
+      <h3>The fields</h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="sec-ref">set</td><td>string</td><td>Must match an <code>id</code> in <code>QUESTION_SETS</code>. Never <code>"all"</code> &mdash; that is the view showing everything</td></tr>
+            <tr><td class="sec-ref">ref</td><td>string</td><td>Short docket reference shown on the card. Keep it under about 14 characters</td></tr>
+            <tr><td class="sec-ref">q</td><td>string</td><td>The question, phrased the way an interviewer would say it</td></tr>
+            <tr><td class="sec-ref">hint</td><td>string</td><td><em>Optional.</em> Shown when the user presses hint. Say what the question is really getting at &mdash; never the answer</td></tr>
+            <tr><td class="sec-ref">pts</td><td>array</td><td>Points a good answer hits. Wrap emphasis in <code>&lt;em&gt;</code></td></tr>
+            <tr><td class="sec-ref">cite</td><td>string</td><td>The authority. This is what you are really memorising</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">&larr; swipe tables sideways</p>
+
+      <div class="note trap">
+        <span class="note-lbl">If the app shows "No questions loaded"</span>
+        <p>You almost certainly dropped a comma. Trailing commas between objects are fine; a <em>missing</em> one is not. Open the browser console with <kbd>F12</kbd> and look for a syntax error on the line you touched.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="two">
+      <span class="sec-num">Two</span>
+      <h2>Add a whole set</h2>
+
+      <p>Two steps.</p>
+
+      <h3>1. Register the set</h3>
+
+      <p>Add it to <code>QUESTION_SETS</code> at the top of <code>data/questions.js</code>.</p>
+
+      <div class="codeblock">
+        <div class="code-head">
+          <span class="code-file">data/questions.js</span>
+          <button class="code-copy" type="button">Copy</button>
+        </div>
+<pre class="code"><code>window.QUESTION_SETS = [
+  { id:"all",      label:"Full docket" },
+  { id:"basics",   label:"Start here" },
+  { id:"role",     label:"The role" },
+  { id:"doctrine", label:"Doctrine" },
+  { id:"enforce",  label:"Enforcement" },
+  { id:"build",    label:"Software" },
+  { id:"scenario", label:"Scenarios" },
+  { id:"fintech",  label:"Fintech" }        // new
+];</code></pre>
+      </div>
+
+      <h3>2. Tag the questions</h3>
+
+      <p>Give them <code>set:"fintech"</code>. The tab, the count, the welcome-screen card, and the filter all appear on their own.</p>
+
+      <p>Order in <code>QUESTION_SETS</code> is the order of the tabs and of the welcome picker. Keep <code>"all"</code> first.</p>
+
+      <h3>Optional: a welcome-screen description</h3>
+
+      <p>Add a one-line blurb in the <code>BLURB</code> object near the top of <code>assets/js/app.js</code>, keyed by set id. Without one, the card simply shows no description.</p>
+
+      <div class="codeblock">
+        <div class="code-head">
+          <span class="code-file">assets/js/app.js</span>
+          <button class="code-copy" type="button">Copy</button>
+        </div>
+<pre class="code"><code>var BLURB = {
+  basics:  "Plain-language foundations. Start here if privacy is new to you.",
+  fintech: "BSP overlay, SIM registration, e-wallet KYC. For a bank or lender."
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="three">
+      <span class="sec-num">Three</span>
+      <h2>Writing good practice questions</h2>
+
+      <h3>Phrase it the way a person would say it</h3>
+      <p>"Walk me through the breach notification decision" beats "Discuss breach notification requirements." You are rehearsing a conversation, not an exam.</p>
+
+      <h3>Points, not a script</h3>
+      <p>You will never reproduce a paragraph under pressure, and trying to makes you sound rehearsed. Four to six points you can hit in any order is what a fluent answer is actually made of.</p>
+
+      <h3>Lead with the framing move</h3>
+      <p>The best answers open with a distinction rather than a fact &mdash; <em>"start by saying it is prohibited by default"</em>, <em>"do not lead with no"</em>. Put that as the first point.</p>
+
+      <h3>One authority per card</h3>
+      <p>If you cannot name what backs the answer, the question is probably too vague to be useful.</p>
+
+      <h3>Write hints that reframe, never answer</h3>
+      <p>A good hint says <em>what kind of question this is</em> &mdash; "conflict of interest, say the phrase out loud", "three conditions, all required". A bad hint leaks a point from the answer.</p>
+
+      <div class="note key">
+        <span class="note-lbl">The test for a hint</span>
+        <p>Could someone score well on the card using only the hint? If yes, rewrite it.</p>
+      </div>
+
+      <h3>Include the trap</h3>
+      <p>Where candidates commonly go wrong, say so in a point: <em>"there is no adequacy regime like the GDPR &mdash; a common candidate mistake."</em> Rehearsing the correction is what stops you making it.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="four">
+      <span class="sec-num">Four</span>
+      <h2>Suggested sector sets</h2>
+
+      <p>Worth building once you know the employer's industry. Sector-specific answers separate a candidate who read the Act from one who understands the job.</p>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Sector</th><th>Add questions on</th></tr></thead>
+          <tbody>
+            <tr><td>Fintech / banking</td><td>BSP circulars on consumer protection and IT risk, the SIM Registration Act, AMLA interaction with the Sec. 4 exclusion, e-wallet KYC data</td></tr>
+            <tr><td>Healthcare</td><td>DOH and PhilHealth data rules, medical records retention, the Sec. 13(e) medical treatment basis, telemedicine platforms</td></tr>
+            <tr><td>BPO / outsourcing</td><td>PIP obligations end to end, client-as-PIC relationships, cross-border flows, PEZA and client audit requirements</td></tr>
+            <tr><td>Education</td><td>DepEd and CHED issuances, minors' data and parental consent, learning platform vendors</td></tr>
+            <tr><td>Government</td><td>Public sector registration duties, Sec. 36 disqualification, FOI interaction, agency data sharing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section class="sec" id="five">
+      <span class="sec-num">Five</span>
+      <h2>Tuning the drill</h2>
+
+      <p>Near the top of <code>assets/js/app.js</code>.</p>
+
+      <div class="codeblock">
+        <div class="code-head">
+          <span class="code-file">assets/js/app.js</span>
+          <button class="code-copy" type="button">Copy</button>
+        </div>
+<pre class="code"><code>var MISS_GAP = 3;   // how many cards until a missed question returns
+var TARGET   = 90;  // clock turns amber here
+var LONG     = 150; // clock turns red here</code></pre>
+      </div>
+
+      <ul>
+        <li>Lower <code>MISS_GAP</code> to hammer weak areas harder.</li>
+        <li>Lower <code>TARGET</code> if a recruiter screens you first &mdash; those calls move faster and reward tighter answers.</li>
+      </ul>
+
+      <h3>Keyboard shortcuts</h3>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Key</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>space</kbd></td><td>Reveal the points to hit</td></tr>
+            <tr><td><kbd>1</kbd></td><td>Knew it &mdash; retires for the session</td></tr>
+            <tr><td><kbd>2</kbd></td><td>Shaky &mdash; back of the queue</td></tr>
+            <tr><td><kbd>3</kbd></td><td>Missed it &mdash; returns three cards later</td></tr>
+            <tr><td><kbd>h</kbd></td><td>Show the hint</td></tr>
+            <tr><td><kbd>s</kbd></td><td>Skip to the back without grading</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <span class="note-lbl">On session state</span>
+        <p>Progress is held in memory only and clears on reload. That is deliberate &mdash; you want to answer cold each time, not accumulate a comforting score.</p>
+      </div>
+    </section>
+
+    <div class="pagenav">
+      <a class="go" href="index.html">Back to practice &rarr;</a>
+      <a class="alt" href="reviewer.html">The reviewer</a>
+    </div>
+
+    <p class="source-note">
+      The question bank ships as a plain script rather than JSON loaded by fetch, so the app runs from <code>file://</code> with no local server. That is why you edit a <code>.js</code> file rather than a <code>.json</code> one.
+    </p>
+
+  </article>
+</div>
+
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3 class="foot-hd">This project</h3>
+        <ul class="foot-list">
+          <li><a href="index.html">Practice app</a></li>
+          <li><a href="reviewer.html">The beginner&rsquo;s reviewer</a></li>
+          <li><a href="issuances.html">Index of NPC issuances</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3 class="foot-hd">Official sources</h3>
+        <ul class="foot-list">
+          <li><a href="https://privacy.gov.ph" target="_blank" rel="noopener">National Privacy Commission</a></li>
+          <li><a href="https://privacy.gov.ph/data-privacy-act/" target="_blank" rel="noopener">RA 10173, full text</a></li>
+          <li><a href="https://privacy.gov.ph/advisories-circulars/" target="_blank" rel="noopener">Circulars &amp; advisories</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3 class="foot-hd">Before you rely on this</h3>
+        <p class="foot-note">
+          Content reflects the Act and NPC issuances current to <strong>August 2026</strong>.
+          Registration thresholds under Circular 2022-04 are widely misquoted &mdash; check the Annex yourself.
+          Interview preparation, not legal advice.
+        </p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span class="foot-copy">&copy; <span class="js-year">2026</span> Ryan Francis Romano<span class="sep">&middot;</span>v1.3.0</span>
+      <span class="foot-sign">No build step. Edit and reload.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/reviewer.js"></script>
+</body>
+</html>

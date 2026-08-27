@@ -541,3 +541,85 @@
   .closer h2{font-size:22px}
   .pagenav{grid-template-columns:1fr}
 }
+
+/* ==========================================================================
+   Code blocks — used by the contributor guide
+   ========================================================================== */
+.codeblock{
+  margin:18px 0 22px;
+  border:1px solid var(--rule-hard);
+  border-radius:2px;
+  overflow:hidden;
+  max-width:66ch;
+}
+.code-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 12px;
+  background:var(--folder);
+  border-bottom:1px solid var(--rule-hard);
+}
+.code-file{
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.code-copy{
+  appearance:none;
+  background:none;
+  border:1px solid var(--rule-hard);
+  border-radius:2px;
+  padding:4px 9px;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  cursor:pointer;
+  min-height:28px;
+}
+.code-copy:hover{border-color:var(--ink);color:var(--ink)}
+.code-copy.done{border-color:var(--green);color:var(--green)}
+
+pre.code{
+  margin:0;
+  padding:15px 16px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  background:var(--card);
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1.65;
+  color:var(--ink);
+  tab-size:2;
+}
+pre.code code{background:none;padding:0;font-size:inherit}
+
+/* Inline keyboard keys in prose */
+.sec kbd{
+  font-family:var(--mono);
+  background:var(--folder);
+  border:1px solid var(--rule-hard);
+  border-bottom-width:2px;
+  border-radius:3px;
+  padding:1px 6px;
+  font-size:12px;
+  color:var(--ink);
+}
+
+/* ==========================================================================
+   Footer copyright line
+   ========================================================================== */
+.foot-copy{color:var(--ink-soft)}
+.foot-copy .sep{color:var(--ink-faint);margin:0 7px}
+
+@media (max-width:620px){
+  .codeblock{margin:14px 0 18px}
+  pre.code{font-size:12px;padding:13px 14px}
+  .code-head{padding:7px 10px}
+}

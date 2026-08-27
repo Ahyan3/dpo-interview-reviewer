@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0 — 27 August 2026
+
+Every document is now a page.
+
+**New**
+- **`issuances.html`** — the index of NPC circulars, advisories, and statutory sections, as a reading page with its own contents
+- **`adding-questions.html`** — the contributor guide, with syntax-highlighted code blocks and copy buttons
+- **`assets/js/site.js`** — shared script that stamps the current year into the footer, so the copyright never goes stale
+- Copyright line across all four pages: © *current year* Ryan Francis Romano
+- Copy buttons on every code block, with a fallback for browsers without clipboard access
+
+**Changed**
+- Footers now link to `issuances.html` and `adding-questions.html` rather than the raw `.md` files
+- `reviewer.js` guards against missing elements so the three reading pages can share one script
+- `docs/*.md` retained as editable sources for the three reading pages
+
+---
+
 ## 1.2.0 — 27 August 2026
 
 The reviewer becomes a real page.

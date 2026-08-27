@@ -18,6 +18,9 @@
   var $now = document.getElementById("tocNow");
   var $fill = document.getElementById("readbarFill");
 
+  // These pages share one script, so bail out cleanly if the shell is absent
+  if (!secs.length || !$list || !$toc || !$toggle) return;
+
   function isDesktop() {
     return window.innerWidth >= DESKTOP;
   }
@@ -89,7 +92,7 @@
     var scrolled = doc.scrollTop || document.body.scrollTop;
     var height = doc.scrollHeight - doc.clientHeight;
     var pct = height > 0 ? (scrolled / height) * 100 : 0;
-    $fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    if ($fill) $fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
 
     // Which section is currently in view — the last one whose top has passed
     var line = scrolled + Math.round(window.innerHeight * 0.28);
@@ -128,6 +131,50 @@
     function (box) {
       box.addEventListener("change", function () {
         box.closest("label").classList.toggle("done", box.checked);
+      });
+    }
+  );
+
+  /* ======================================================================
+     Copy buttons on code blocks
+     ====================================================================== */
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".code-copy"),
+    function (btn) {
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".codeblock");
+        var code = block && block.querySelector("pre.code");
+        if (!code) return;
+
+        var done = function () {
+          btn.textContent = "Copied";
+          btn.classList.add("done");
+          setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("done");
+          }, 1600);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done, fallback);
+        } else {
+          fallback();
+        }
+
+        // Older browsers, and any page not served over https
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = code.textContent;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (err) { btn.textContent = "Select it"; }
+          document.body.removeChild(ta);
+        }
       });
     }
   );

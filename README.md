@@ -17,7 +17,7 @@ start index.html        # Windows
 xdg-open index.html     # Linux
 ```
 
-`index.html` is the practice app; `reviewer.html` is the study guide. They link to each other.
+`index.html` is the practice app; `reviewer.html` is the study guide. All four pages link to each other.
 
 If you use VS Code Live Server, open the folder and start it from `index.html`.
 
@@ -87,25 +87,30 @@ Get that automatic and you can handle a scenario you have never seen.
 ```
 dpo-interview-prep/
 ├── index.html                 practice app — welcome, drills, summary
-├── reviewer.html              the beginner's reviewer, as a reading page
+├── reviewer.html              the beginner's reviewer
+├── issuances.html             index of every NPC issuance referenced
+├── adding-questions.html      how to extend the question bank
 ├── assets/
 │   ├── css/
 │   │   ├── docket.css         design tokens, header, footer, app
 │   │   └── reviewer.css       long-form reading layer
 │   └── js/
+│       ├── site.js            shared — stamps the copyright year
 │       ├── app.js             welcome screen, queue, clock, grading, summary
-│       └── reviewer.js        contents, scroll spy, reading progress
+│       └── reviewer.js        contents, scroll spy, reading progress, copy buttons
 ├── data/
 │   └── questions.js           the 58 questions — edit this
-├── docs/
-│   ├── reviewer.md            markdown source of the reviewer
-│   ├── issuances.md           index of every NPC issuance referenced
-│   └── adding-questions.md    how to extend the bank
+├── docs/                      markdown sources of the three reading pages
+│   ├── reviewer.md
+│   ├── issuances.md
+│   └── adding-questions.md
 ├── CHANGELOG.md
 └── README.md
 ```
 
-Two pages, one design system. `docket.css` holds the tokens, header, and footer that both share; `reviewer.css` only adds what a reading page needs.
+Four pages, one design system. `docket.css` holds the tokens, header, and footer they all share; `reviewer.css` adds only what a reading page needs. The three reading pages run on the same `reviewer.js`, which builds each contents list from the document itself.
+
+The `docs/*.md` files are kept as editable sources. The HTML pages are what you read — browsers render raw markdown as plain text.
 
 The question bank is a plain script rather than JSON loaded by `fetch`, so the app works from `file://` without a local server. It costs nothing and removes the most common reason a static page like this fails to open.
 
@@ -113,7 +118,7 @@ The question bank is a plain script rather than JSON loaded by `fetch`, so the a
 
 ## Adding your own questions
 
-See [`docs/adding-questions.md`](docs/adding-questions.md). Short version: append an object to `window.QUESTION_BANK` in `data/questions.js` and reload. No build step.
+See [`adding-questions.html`](adding-questions.html). Short version: append an object to `window.QUESTION_BANK` in `data/questions.js` and reload. No build step.
 
 Once you know the employer's industry, add a sector set — BSP circulars for fintech, DOH and PhilHealth rules for healthcare, CHED and DepEd for education. Sector-specific answers separate a candidate who read the Act from one who understands the job.
 
@@ -134,4 +139,4 @@ This is interview preparation, not legal advice.
 
 ## License
 
-Personal study material. Use it, fork it, rewrite the bank for your own jurisdiction.
+© Ryan Francis Romano. Personal study material — use it, fork it, rewrite the bank for your own jurisdiction.
